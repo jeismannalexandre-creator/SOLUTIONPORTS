@@ -1,0 +1,42 @@
+{
+  "name": "solution-ports-admin",
+  "version": "2.0.0",
+  "description": "Sistema administrativo seguro para Solution Ports com gerenciamento de conteúdo em tempo real",
+  "main": "server-admin.js",
+  "scripts": {
+    "start": "node server-admin.js",
+    "dev": "nodemon server-admin.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "admin",
+    "cms",
+    "solution-ports",
+    "security",
+    "sms-notifications"
+  ],
+  "author": "Solution Ports",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "compression": "^1.7.4",
+    "dotenv": "^16.3.1",
+    "twilio": "^4.20.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solutionports/admin-panel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/solutionports/admin-panel/issues"
+  },
+  "homepage": "https://www.solutionports.com"
+}

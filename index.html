@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solution Ports | Automação e Sistemas de Segurança</title>
+  <meta name="description" content="Solution Ports: integradora de soluções completas e personalizadas para segurança, automação, controle de acesso, OCR, CFTV e dados.">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="stylesheet" href="css/solutionports.css">
+</head>
+<body>
+  <header class="site-header" id="topo">
+    <a class="brand" href="#topo" aria-label="Solution Ports">
+      <img id="brandLogo" src="images/solutionports-logo-transparent-v2.png" alt="Solution Ports">
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" data-nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#simulacao">Simulação</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contato">Contato</a>
+      <button class="quote-link" type="button" data-scroll-to="simulacao">Solicitar orçamento</button>
+    </nav>
+
+    <div class="admin-entry">
+      <button class="dots-btn" type="button" aria-label="Área administrativa" data-open-admin>...</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-dark" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="images/solutionports-field-service.jpeg" alt="">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">www.solutionports.com</p>
+        <h1 id="heroTitle">Automatizando confiabilidade, protegendo com inovação.</h1>
+        <p id="heroText">Soluções completas e personalizadas para segurança, automação, controle de acesso, OCR, CFTV e infraestrutura de dados em empresas de todo o Brasil.</p>
+        <div class="hero-actions" id="heroButtons">
+          <a class="btn btn-primary" data-whatsapp="principal" href="#">Falar com um especialista</a>
+          <button class="btn btn-ghost" type="button" data-scroll-to="servicos">Ver serviços</button>
+        </div>
+        <div class="hero-search">
+          <label for="serviceSearch">O que sua empresa procura?</label>
+          <div class="search-box">
+            <input id="serviceSearch" type="search" placeholder="Ex.: CFTV, catracas, fibra óptica, treinamento">
+            <button type="button" data-search-service>Pesquisar</button>
+          </div>
+          <p class="search-result" id="searchResult" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div><strong>24h</strong><span>Suporte e plantão</span></div>
+        <div><strong>Brasil</strong><span>Atuação nacional</span></div>
+        <div><strong>B2B</strong><span>Projetos para empresas</span></div>
+        <div><strong>360</strong><span>Projeto, implantação e manutenção</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Nossos serviços</p>
+          <h2>Soluções integradas para ambientes que não podem parar.</h2>
+          <p>Da infraestrutura ao suporte contínuo, a Solution Ports entrega tecnologia, equipe técnica especializada e manutenção preventiva e corretiva.</p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="simulacao">
+      <div class="container simulator-layout">
+        <div class="simulator-copy">
+          <p class="eyebrow">Pré-atendimento</p>
+          <h2>Simule sua necessidade e envie direto para o WhatsApp.</h2>
+          <p>O atendimento recebe os dados principais da sua empresa e já inicia a conversa com contexto para acelerar o orçamento.</p>
+          <div class="contact-card">
+            <strong>Atendimento Solution Ports</strong>
+            <span>+55 (47) 99173-4748</span>
+          </div>
+        </div>
+        <form class="lead-form" id="leadForm">
+          <div class="field-row">
+            <label>Você representa uma empresa?
+              <select name="empresa" required>
+                <option value="">Selecione</option>
+                <option>Sim, sou empresa</option>
+                <option>Sou pessoa física procurando para uma empresa</option>
+              </select>
+            </label>
+            <label>Nome da empresa
+              <input name="nomeEmpresa" type="text" required placeholder="Digite o nome da empresa">
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Seu nome
+              <input name="nome" type="text" required placeholder="Nome do responsável">
+            </label>
+            <label>E-mail
+              <input name="email" type="email" required placeholder="email@empresa.com">
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Segmento da empresa
+              <input name="segmento" type="text" required placeholder="Porto, armazém, indústria, condomínio...">
+            </label>
+            <label>Serviço desejado
+              <select name="servico" id="leadService" required></select>
+            </label>
+          </div>
+          <label>Descreva sua necessidade
+            <textarea name="mensagem" rows="5" placeholder="Conte o que precisa instalar, manter, automatizar ou corrigir."></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Dar continuidade no WhatsApp</button>
+            <span>Sem carrinho e sem pagamento online.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="quem-somos">
+      <div class="container about-layout">
+        <div>
+          <p class="eyebrow">Quem nós somos</p>
+          <h2 id="aboutTitle">Excelência técnica para segurança corporativa.</h2>
+          <p id="aboutText">Solution Ports é uma empresa integradora de soluções completas e personalizadas para a sua segurança. Reconhecida pela excelência nos serviços e por produtos de alta tecnologia, oferece sistemas, equipamentos, soluções e serviços com expressivos diferenciais de mercado. Também atua no desenvolvimento e implantação de projetos, suporte, treinamento e manutenção preventiva e corretiva.</p>
+          <div class="about-points">
+            <span>Projetos personalizados</span>
+            <span>Treinamento operacional</span>
+            <span>Manutenção preventiva e corretiva</span>
+          </div>
+        </div>
+        <figure class="image-panel">
+          <img src="images/solutionports-team.jpeg" alt="Equipe técnica especializada Solution Ports">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-dark map-section" id="clientes">
+      <div class="container map-layout">
+        <div>
+          <p class="eyebrow">Atuação nacional</p>
+          <h2>Do norte ao sul do país.</h2>
+          <p>A Solution Ports atende operações em diferentes regiões do Brasil, com experiência em ambientes industriais, logísticos, portuários e corporativos.</p>
+          <div class="clients" id="clientsList">
+            <span>Localfrio</span>
+            <span>Clif</span>
+            <span>Cia. Produtores de Armazéns Gerais</span>
+            <span>Agrasip</span>
+            <span>TESC</span>
+          </div>
+        </div>
+        <figure class="map-card">
+          <img src="images/solutionports-map-clients.jpeg" alt="Mapa de atuação nacional da Solution Ports">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="depoimentos">
+      <div class="container">
+        <div class="section-heading compact">
+          <p class="eyebrow">Experiências</p>
+          <h2>Feedbacks de clientes</h2>
+        </div>
+        <div class="feedback-grid" id="feedbackGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="noticias">
+      <div class="container">
+        <div class="section-heading compact">
+          <p class="eyebrow">Notícias</p>
+          <h2>Atualizações da Solution Ports</h2>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="contato">
+      <div class="container cta-layout">
+        <div>
+          <p class="eyebrow">Orçamento consultivo</p>
+          <h2>Pronto para proteger e automatizar sua operação?</h2>
+          <p>Envie sua necessidade e fale com um atendente real da Solution Ports.</p>
+        </div>
+        <a class="btn btn-light" data-whatsapp="principal" href="#">Chamar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" id="footerLogo" src="images/solutionports-logo-transparent-v2.png" alt="Solution Ports">
+        <strong>Solution Ports</strong>
+        <p id="footerText">Automação e sistemas de segurança para empresas que precisam de confiabilidade, tecnologia e suporte especializado.</p>
+      </div>
+      <div>
+        <strong>Contatos</strong>
+        <a href="tel:+5547991734748">+55 (47) 99173-4748</a>
+        <a href="mailto:vendas1@solutionports.com.br">vendas1@solutionports.com.br</a>
+      </div>
+      <div>
+        <strong>Endereço</strong>
+        <p>Rua 3450, número 189 - sala 6<br>Balneário Camboriú - SC</p>
+        <a href="https://instagram.com/Solutionports" target="_blank" rel="noreferrer">@Solutionports</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="admin-modal" data-admin-modal aria-hidden="true">
+    <div class="admin-shell" role="dialog" aria-modal="true" aria-label="Painel administrativo">
+      <button class="admin-close" type="button" data-close-admin aria-label="Fechar">x</button>
+      <div class="login-panel" data-login-panel>
+        <p class="eyebrow">Área administrativa</p>
+        <h2>Entrar no painel</h2>
+        <form id="adminLoginForm">
+          <label>Login
+            <input name="user" type="text" autocomplete="username" required>
+          </label>
+          <label>Senha
+            <input name="pass" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+          <p class="admin-help">Acesso restrito aos colaboradores autorizados.</p>
+        </form>
+      </div>
+
+      <div class="admin-panel" data-admin-panel hidden>
+        <aside class="admin-tabs">
+          <strong>Painel Solution Ports</strong>
+          <button type="button" class="active" data-admin-tab="conteudo">Conteúdo</button>
+          <button type="button" data-admin-tab="servicos">Serviços</button>
+          <button type="button" data-admin-tab="feedbacks">Feedbacks</button>
+          <button type="button" data-admin-tab="noticias">Notícias</button>
+          <button type="button" data-admin-tab="visual">Visual</button>
+          <button type="button" data-admin-tab="senha">Senha</button>
+          <button type="button" data-admin-logout>Sair</button>
+        </aside>
+        <div class="admin-content">
+          <section class="admin-section active" data-admin-section="conteudo">
+            <h3>Editar conteúdo principal</h3>
+            <label>Título do topo <input id="editHeroTitle" type="text"></label>
+            <label>Texto do topo <textarea id="editHeroText" rows="3"></textarea></label>
+            <label>Título de Quem somos <input id="editAboutTitle" type="text"></label>
+            <label>Texto de Quem somos <textarea id="editAboutText" rows="5"></textarea></label>
+            <label>Texto do rodapé <textarea id="editFooterText" rows="3"></textarea></label>
+            <label><input id="toggleHeroButtons" type="checkbox"> Exibir botões do topo</label>
+            <button class="btn btn-primary" type="button" data-save-content>Salvar conteúdo</button>
+          </section>
+
+          <section class="admin-section" data-admin-section="servicos">
+            <h3>Ativar, desativar e editar serviços</h3>
+            <div id="adminServices"></div>
+            <button class="btn btn-primary" type="button" data-save-services>Salvar serviços</button>
+          </section>
+
+          <section class="admin-section" data-admin-section="feedbacks">
+            <h3>Feedbacks</h3>
+            <div id="adminFeedbacks"></div>
+            <button class="btn btn-outline" type="button" data-add-feedback>Adicionar feedback</button>
+            <button class="btn btn-primary" type="button" data-save-feedbacks>Salvar feedbacks</button>
+          </section>
+
+          <section class="admin-section" data-admin-section="noticias">
+            <h3>Notícias</h3>
+            <div id="adminNews"></div>
+            <button class="btn btn-outline" type="button" data-add-news>Adicionar notícia</button>
+            <button class="btn btn-primary" type="button" data-save-news>Salvar notícias</button>
+          </section>
+
+          <section class="admin-section" data-admin-section="visual">
+            <h3>Logo, imagens e cores</h3>
+            <label>Logo/imagem da marca <input id="editLogo" type="text"></label>
+            <label>Cor principal <input id="editPrimary" type="color"></label>
+            <label>Cor secundária <input id="editSecondary" type="color"></label>
+            <label>Imagem do topo <input id="editHeroImage" type="text"></label>
+            <label>Imagem de Quem somos <input id="editTeamImage" type="text"></label>
+            <label>Imagem mapa/clientes <input id="editMapImage" type="text"></label>
+            <button class="btn btn-primary" type="button" data-save-visual>Salvar visual</button>
+          </section>
+
+          <section class="admin-section" data-admin-section="senha">
+            <h3>Trocar senha</h3>
+            <label>Novo login <input id="newAdminUser" type="text"></label>
+            <label>Nova senha <input id="newAdminPass" type="password"></label>
+            <button class="btn btn-primary" type="button" data-save-password>Atualizar acesso</button>
+          </section>
+        </div>
+        <aside class="admin-preview">
+          <strong>Visão do site</strong>
+          <p>As alterações salvas aparecem imediatamente na página aberta.</p>
+          <button class="btn btn-outline" type="button" data-reset-site>Restaurar padrão</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <a class="floating-whatsapp" data-whatsapp="principal" href="#" aria-label="WhatsApp">WhatsApp</a>
+  <script src="js/solutionports.js"></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Administrativo Seguro | Solution Ports</title>
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body class="admin-body">
+  <!-- Login Modal -->
+  <div id="loginModal" class="auth-modal active">
+    <div class="auth-container">
+      <div class="auth-header">
+        <img src="images/solutionports-logo-transparent-v2.png" alt="Solution Ports" class="auth-logo">
+        <h1>Painel Administrativo Seguro</h1>
+        <p>Acesso restrito a usuários autorizados</p>
+      </div>
+      
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginUser">Login</label>
+          <input 
+            type="text" 
+            id="loginUser" 
+            placeholder="Digite seu login"
+            autocomplete="off"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="loginPass">Senha</label>
+          <input 
+            type="password" 
+            id="loginPass" 
+            placeholder="Digite sua senha"
+            autocomplete="off"
+            required
+          >
+          <button type="button" class="toggle-password" aria-label="Mostrar/ocultar senha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div id="loginError" class="form-error" style="display:none;"></div>
+
+        <button type="submit" class="btn-primary" id="loginSubmit">Acessar Painel</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Sistema seguro de gerenciamento de conteúdo</p>
+        <p class="security-info">🔒 Todas as conexões são criptografadas e monitoradas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dashboardMain" class="dashboard-container" style="display:none;">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <img src="images/solutionports-logo-transparent-v2.png" alt="Solution Ports" class="sidebar-logo">
+        <h2>Admin</h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="content">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Conteúdo</span>
+        </button>
+        <button class="nav-item" data-section="media">
+          <span class="nav-icon">🖼️</span>
+          <span class="nav-label">Mídia</span>
+        </button>
+        <button class="nav-item" data-section="appearance">
+          <span class="nav-icon">🎨</span>
+          <span class="nav-label">Aparência</span>
+        </button>
+        <button class="nav-item" data-section="feedback">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">Feedback</span>
+        </button>
+        <button class="nav-item" data-section="structure">
+          <span class="nav-icon">🏗️</span>
+          <span class="nav-label">Estrutura</span>
+        </button>
+        <button class="nav-item" data-section="security">
+          <span class="nav-icon">🔒</span>
+          <span class="nav-label">Segurança</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-secondary" id="logoutBtn">Sair</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div class="header-left">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Bem-vindo ao painel administrativo</p>
+        </div>
+        <div class="header-right">
+          <div class="user-info">
+            <span id="userDisplay">Admin</span>
+            <span class="user-role">Administrador</span>
+          </div>
+          <button class="btn-icon" id="refreshBtn" title="Atualizar página">🔄</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section id="section-home" class="dashboard-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+              <strong>Modificações Hoje</strong>
+              <span id="todayChanges">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🕐</div>
+            <div class="stat-info">
+              <strong>Última Atualização</strong>
+              <span id="lastUpdate">Nunca</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div class="stat-info">
+              <strong>Arquivos Gerenciados</strong>
+              <span id="totalFiles">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <strong>Status do Site</strong>
+              <span id="siteStatus" class="status-online">Online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <h3>Ações Rápidas</h3>
+          <div class="actions-grid">
+            <button class="action-btn" data-action="editHero">Editar Hero</button>
+            <button class="action-btn" data-action="manageServices">Gerenciar Serviços</button>
+            <button class="action-btn" data-action="editFeedback">Adicionar Feedback</button>
+            <button class="action-btn" data-action="changeColors">Alterar Cores</button>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <h3>Atividade Recente</h3>
+          <div id="activityLog" class="activity-list">
+            <p class="empty-state">Nenhuma atividade registrada</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Section -->
+      <section id="section-content" class="dashboard-section">
+        <div class="section-header">
+          <h2>Gerenciador de Conteúdo</h2>
+          <p>Edite textos, títulos e descrições do site</p>
+        </div>
+
+        <div class="content-editor">
+          <div class="editor-tabs">
+            <button class="tab-btn active" data-tab="hero">Hero Section</button>
+            <button class="tab-btn" data-tab="services">Serviços</button>
+            <button class="tab-btn" data-tab="about">Quem Somos</button>
+            <button class="tab-btn" data-tab="footer">Rodapé</button>
+          </div>
+
+          <!-- Hero Tab -->
+          <div class="tab-content active" data-tab="hero">
+            <div class="form-group">
+              <label for="heroTitle">Título Principal</label>
+              <input type="text" id="heroTitle" placeholder="Título do hero section">
+            </div>
+            <div class="form-group">
+              <label for="heroText">Descrição</label>
+              <textarea id="heroText" placeholder="Descrição do hero section" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="heroImage">URL da Imagem do Hero</label>
+              <input type="text" id="heroImage" placeholder="URL da imagem">
+              <button type="button" class="btn-secondary" data-action="selectHeroImage">Selecionar Arquivo</button>
+            </div>
+            <button class="btn-primary" data-action="saveHero">Salvar Alterações</button>
+          </div>
+
+          <!-- Services Tab -->
+          <div class="tab-content" data-tab="services">
+            <div id="servicesList" class="items-list">
+              <!-- Services will be loaded here -->
+            </div>
+            <button class="btn-secondary" data-action="addService">+ Adicionar Serviço</button>
+          </div>
+
+          <!-- About Tab -->
+          <div class="tab-content" data-tab="about">
+            <div class="form-group">
+              <label for="aboutText">Texto da Seção</label>
+              <textarea id="aboutText" placeholder="Conteúdo da seção sobre a empresa" rows="6"></textarea>
+            </div>
+            <button class="btn-primary" data-action="saveAbout">Salvar</button>
+          </div>
+
+          <!-- Footer Tab -->
+          <div class="tab-content" data-tab="footer">
+            <div class="form-group">
+              <label for="footerText">Texto do Rodapé</label>
+              <textarea id="footerText" placeholder="Texto do rodapé" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="footerContact">Telefone de Contato</label>
+              <input type="tel" id="footerContact" placeholder="Telefone para contato">
+            </div>
+            <button class="btn-primary" data-action="saveFooter">Salvar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Media Section -->
+      <section id="section-media" class="dashboard-section">
+        <div class="section-header">
+          <h2>Gerenciador de Mídia</h2>
+          <p>Gerencie imagens, vídeos e outros arquivos</p>
+        </div>
+
+        <div class="media-manager">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+              <span class="upload-icon">📁</span>
+              <p>Arraste arquivos aqui ou clique para selecionar</p>
+              <input type="file" id="fileInput" multiple style="display:none;">
+            </div>
+          </div>
+
+          <div class="media-filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="image">Imagens</button>
+            <button class="filter-btn" data-filter="video">Vídeos</button>
+          </div>
+
+          <div id="mediaGrid" class="media-grid">
+            <!-- Media items will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Appearance Section -->
+      <section id="section-appearance" class="dashboard-section">
+        <div class="section-header">
+          <h2>Customização da Aparência</h2>
+          <p>Altere cores, fontes e estilos do site</p>
+        </div>
+
+        <div class="appearance-settings">
+          <div class="color-section">
+            <h3>Cores do Site</h3>
+            <div class="color-grid">
+              <div class="color-item">
+                <label for="colorPrimary">Cor Primária</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="colorPrimary" class="color-picker">
+                  <span id="colorPrimaryValue" class="color-value">#122373</span>
+                </div>
+              </div>
+              <div class="color-item">
+                <label for="colorSecondary">Cor Secundária</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="colorSecondary" class="color-picker">
+                  <span id="colorSecondaryValue" class="color-value">#2443bb</span>
+                </div>
+              </div>
+              <div class="color-item">
+                <label for="colorAccent">Cor de Destaque</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="colorAccent" class="color-picker">
+                  <span id="colorAccentValue" class="color-value">#0f2159</span>
+                </div>
+              </div>
+              <div class="color-item">
+                <label for="colorText">Cor do Texto</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="colorText" class="color-picker">
+                  <span id="colorTextValue" class="color-value">#1a1a1a</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-section">
+            <h3>Pré-visualização</h3>
+            <div id="colorPreview" class="color-preview">
+              <div class="preview-box" style="background-color: #122373;">Primária</div>
+              <div class="preview-box" style="background-color: #2443bb;">Secundária</div>
+              <div class="preview-box" style="background-color: #0f2159;">Destaque</div>
+            </div>
+          </div>
+
+          <div class="header-section">
+            <h3>Logo e Cabeçalho</h3>
+            <div class="form-group">
+              <label for="headerLogo">URL da Logo</label>
+              <input type="text" id="headerLogo" placeholder="URL da imagem da logo">
+            </div>
+            <div class="form-group">
+              <label for="headerTitle">Título do Cabeçalho</label>
+              <input type="text" id="headerTitle" placeholder="Título exibido no cabeçalho">
+            </div>
+          </div>
+
+          <button class="btn-primary" data-action="saveAppearance">Aplicar Alterações</button>
+        </div>
+      </section>
+
+      <!-- Feedback Section -->
+      <section id="section-feedback" class="dashboard-section">
+        <div class="section-header">
+          <h2>Gerenciador de Feedback</h2>
+          <p>Adicione, edite ou remova feedback/depoimentos de clientes</p>
+        </div>
+
+        <div class="feedback-manager">
+          <button class="btn-primary" data-action="addFeedback">+ Novo Feedback</button>
+
+          <div id="feedbackList" class="items-list">
+            <!-- Feedback items will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Structure Section -->
+      <section id="section-structure" class="dashboard-section">
+        <div class="section-header">
+          <h2>Estrutura do Site</h2>
+          <p>Gerencie menus, navegação e estrutura de páginas</p>
+        </div>
+
+        <div class="structure-manager">
+          <div class="menu-section">
+            <h3>Menu Principal</h3>
+            <div id="menuList" class="items-list">
+              <!-- Menu items will be loaded here -->
+            </div>
+            <button class="btn-secondary" data-action="addMenuItem">+ Item de Menu</button>
+          </div>
+
+          <div class="sections-info">
+            <h3>Seções do Site</h3>
+            <div class="sections-checklist">
+              <label class="checkbox-item">
+                <input type="checkbox" checked disabled>
+                <span>Hero Section</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" checked disabled>
+                <span>Serviços</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" checked disabled>
+                <span>Simulador</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" checked disabled>
+                <span>Quem Somos</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" checked disabled>
+                <span>Clientes</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" checked disabled>
+                <span>Contato</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security Section -->
+      <section id="section-security" class="dashboard-section">
+        <div class="section-header">
+          <h2>Segurança e Logs</h2>
+          <p>Monitore acesso e atividades no painel</p>
+        </div>
+
+        <div class="security-panel">
+          <div class="security-info-box">
+            <h3>Informações de Segurança</h3>
+            <div class="info-list">
+              <div class="info-item">
+                <span>Última tentativa com falha:</span>
+                <strong id="lastFailedAttempt">Nenhuma</strong>
+              </div>
+              <div class="info-item">
+                <span>Tentativas falhadas:</span>
+                <strong id="failedAttempts">0</strong>
+              </div>
+              <div class="info-item">
+                <span>Logado desde:</span>
+                <strong id="loginTime">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="logs-section">
+            <h3>Log de Atividades</h3>
+            <div id="securityLog" class="activity-list">
+              <p class="empty-state">Nenhuma atividade registrada</p>
+            </div>
+          </div>
+
+          <div class="backup-section">
+            <h3>Backup de Dados</h3>
+            <p>Faça backup de todas as configurações e conteúdo do site</p>
+            <button class="btn-secondary" data-action="backupData">💾 Fazer Backup</button>
+            <button class="btn-secondary" data-action="restoreBackup">📥 Restaurar Backup</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Notification System -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <!-- Modal Dialogs -->
+  <div id="modalOverlay" class="modal-overlay" style="display:none;">
+    <div id="modalContent" class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="modal-close" type="button">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <!-- Content will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin-security.js"></script>
+  <script src="js/admin-api.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
